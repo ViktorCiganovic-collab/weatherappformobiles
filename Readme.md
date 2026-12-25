@@ -22,6 +22,7 @@ This app is available as an Android **`.apk`** file.
 ```bash
 npm install
 npx expo start
+```
 
 ## Preview images of app
 | Preview 1 | Preview 2 | Preview 3 |
