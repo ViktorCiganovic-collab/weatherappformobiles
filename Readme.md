@@ -23,7 +23,7 @@ This app is available as an Android **`.apk`** file.
 npm install
 npx expo start
 
-## Preview
+## Preview images of app
 <img src="./media/preview1.jpg" alt="Weatherapp preview1" width="700" />
 <img src="./media/preview2.jpg" alt="Weatherapp preview2" width="700" />
 <img src="./media/preview3.jpg" alt="Weatherapp preview3" width="700" />
