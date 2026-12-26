@@ -7,10 +7,20 @@ import FavoritesScreen from './screens/Favorites';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
+import { useFonts, PlusJakartaSans_400Regular, PlusJakartaSans_700Bold } from '@expo-google-fonts/plus-jakarta-sans';
 
 const Tab = createBottomTabNavigator();
 
 export default function App() {
+    const [fontsLoaded] = useFonts({
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_700Bold,
+  });
+
+  if (!fontsLoaded) {
+    return null;
+  }
+  
   return (
     <NavigationContainer>
       <StatusBar style="light" />
