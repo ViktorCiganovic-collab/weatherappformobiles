@@ -93,7 +93,7 @@ const FOG_CODES = new Set([1030, 1135, 1147]);
 
 const getBgByNumbers = (weather) => {
   const current = weather?.current;
-  if (!current) return require('../media/background.jpeg');
+  if (!current) return require('../media/fallback_bg.png');
 
   const isDay = current.is_day === 1;
   const code = Number(current.condition?.code);
@@ -109,7 +109,7 @@ const getBgByNumbers = (weather) => {
   if (RAIN_CODES.has(code)) {
     return isDay
       ? require('../media/rain-day.jpg')
-      : require('../media/rain-night.jpg');
+      : require('../media/fallback_bg.png');
   }
 
   // Rezerva ako code nije prepoznat, a ima stvarnih padavina
@@ -131,7 +131,7 @@ const getBgByNumbers = (weather) => {
 
   return isDay
     ? require('../media/day.jpg')
-    : require('../media/background.jpeg');
+    : require('../media/rain-night.jpg');
 };
 
 const getBgByState = (dayFlag) => {
@@ -146,6 +146,7 @@ return (
   resizeMode="cover"
   style={{ flex: 1, justifyContent: 'center', width, height }}
 >
+  
         <View style={styles.topSection}>
         <Text style={styles.text}>{city}</Text>
         </View>
@@ -283,6 +284,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'space-evenly',
     marginBottom: 25,   
+    paddingBottom: 8,
     fontFamily: 'sans-serif-light',
     borderRadius: 20,   
 

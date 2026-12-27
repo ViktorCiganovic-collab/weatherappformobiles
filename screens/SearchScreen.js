@@ -14,13 +14,11 @@ export default function SearchScreen() {
   const [windDir, setWindDir] = useState(null);
 
   const fetchWeather = async () => {
-
     try {
     const res = await axios.get(`https://api.weatherapi.com/v1/forecast.json?key=ce1bf732147d42208d5211416262412&q=${city}&days=7&aqi=no&alerts=yes`);
     setWeather(res.data);
     setWindDir(res.data.current.wind_dir);
     }
-
     catch (err) {
         console.error('Error fetching weather data for your location:', err)
     }
@@ -158,6 +156,7 @@ color: "white",
 padding: 28,
 borderRadius: 20,
 alignItems: 'center',
+marginBottom: 2
 },
 text: {
 color: "white",
